@@ -54,10 +54,12 @@ elif menu == "Forecast Demand":
     st.header("Demand Forecast and optimization")
     with st.form("forecast_form"):
         product_id = st.text_input("Product ID",key="forecast_product")
-        forecast_date = st.data_input("Forecast Date",value=date.today())
+        forecast_date = st.date_input("Forecast Date", value=date.today())
+
         market_trend = st.slider("Market Trend Index",0.0,1.0,step=0.01,key="forecast_trend")
         price = st.number_input("Price",min_value=0.0,step =0.01,key="forecast_price")
-        submit = st.submit_button("Get Forecast")
+        submit = st.form_submit_button("Get Forecast")  
+
 
         if submit:
             params={
